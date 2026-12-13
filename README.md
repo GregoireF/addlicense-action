@@ -6,7 +6,7 @@
 [![GitHub release](https://img.shields.io/github/v/release/GregoireF/addlicense-action?label=release)](https://github.com/GregoireF/addlicense-action/releases/latest)
 [![GitHub Marketplace](https://img.shields.io/badge/Marketplace-addlicense-blue?logo=github)](https://github.com/marketplace/actions/addlicense)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/GregoireF/addlicense-action/badge)](https://securityscorecards.dev/viewer/?uri=github.com/GregoireF/addlicense-action)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
 Wraps [GregoireF/addlicense](https://github.com/GregoireF/addlicense) — the Go CLI — as a GitHub Action. Downloads the correct binary for the runner OS and architecture at runtime; no Docker, no Go required.
 
@@ -126,4 +126,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](.github/SECURITY.md).
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+Apache-2.0 — see [LICENSE](LICENSE). Releases up to v1.0.1 were published under the MIT licence.
