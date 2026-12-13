@@ -9,7 +9,7 @@ on:
     branches: [main]
 
 # Version of the addlicense binary used in tests.
-# Updated automatically by tag-release.yml on each new core release.
+# Raised by pull request after a core release (sync-release.yml only tags and releases).
 env:
   ADDLICENSE_VERSION: v1.0.1
 

@@ -92,7 +92,8 @@ runs:
           archive="addlicense_${OS}_${ARCH}.zip"
           url="https://github.com/GregoireF/addlicense/releases/download/${VERSION}/${archive}"
           curl -sSfL "$url" -o "$dest/${archive}"
-          unzip -q "$dest/${archive}" -d "$dest"
+          # Windows' own tar (bsdtar) reads zip archives; the runner image has no unzip.
+          "$SYSTEMROOT/System32/tar.exe" -xf "$dest/${archive}" -C "$dest"
         else
           archive="addlicense_${OS}_${ARCH}.tar.gz"
           url="https://github.com/GregoireF/addlicense/releases/download/${VERSION}/${archive}"

@@ -20,7 +20,7 @@ addlicense-action/
 └── .github/
     └── workflows/
         ├── ci.yml           # tests on 3 OS + commitlint
-        └── tag-release.yml  # triggered by addlicense core dispatch
+        └── sync-release.yml # releases each new addlicense version
 ```
 
 To test changes locally, point a workflow in another repo at your fork:
@@ -49,6 +49,7 @@ docs(action): add arm64 Windows note to README
 
 Releases are **fully automated** — do not tag or release manually.
 
-New `addlicense` core releases trigger `tag-release.yml` via `repository_dispatch`,
-which updates the CHANGELOG, bumps the version reference in `ci.yml`, creates the
-versioned tag, updates the `v{major}` floating tag, and publishes a GitHub release.
+Every 30 minutes, `sync-release.yml` looks for a new `addlicense` release. For one the action
+has not released yet, it tags `main` with the same version, moves the `v{major}` floating tag
+and publishes a GitHub release. No token crosses repositories. The version tested in `ci.yml`
+is raised by pull request.
