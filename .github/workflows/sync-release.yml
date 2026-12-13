@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: MIT
+# Copyright 2026 Grégoire Favreau
+name: Sync release
+
+# Every 30 minutes, releases the action for the latest addlicense release when it has none yet:
+# tag vX.Y.Z and the floating major tag on main, then a GitHub release. The action downloads the
+# CLI of its own tag, so the two stay in step. Nothing is pushed here from addlicense: no token
+# crosses repositories.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: sync-release
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # create the tags and the release
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      SHA: ${{ github.sha }}
+    steps:
+      - name: Release the latest addlicense version
+        run: |
+          set -euo pipefail
+          version="$(gh release view --repo GregoireF/addlicense --json tagName --jq .tagName)"
+          if [[ ! "${version}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::unexpected addlicense release tag '${version}'"
+            exit 1
+          fi
+          if gh release view "${version}" --repo "${REPO}" > /dev/null 2>&1; then
+            echo "${version} is already released"
+            exit 0
+          fi
+          major="${version%%.*}"
+
+          if ! gh api "repos/${REPO}/git/ref/tags/${version}" > /dev/null 2>&1; then
+            gh api "repos/${REPO}/git/refs" -f "ref=refs/tags/${version}" -f "sha=${SHA}" --silent
+          fi
+          if gh api "repos/${REPO}/git/ref/tags/${major}" > /dev/null 2>&1; then
+            gh api -X PATCH "repos/${REPO}/git/refs/tags/${major}" -f "sha=${SHA}" -F force=true --silent
+          else
+            gh api "repos/${REPO}/git/refs" -f "ref=refs/tags/${major}" -f "sha=${SHA}" --silent
+          fi
+
+          gh release create "${version}" --repo "${REPO}" --verify-tag --title "${version}" \
+            --notes "Runs [addlicense ${version}](https://github.com/GregoireF/addlicense/releases/tag/${version})."
+          echo "released ${version}; ${major} now points to ${SHA}"
