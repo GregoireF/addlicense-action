@@ -112,9 +112,7 @@ This action is versioned in sync with [addlicense](https://github.com/GregoireF/
 |---|---|
 | [addlicense](https://github.com/GregoireF/addlicense) | Core CLI — the Go binary |
 | **addlicense-action** | This repo — GitHub Action |
-| [addlicense-npm](https://github.com/GregoireF/addlicense-npm) | npm package — `@gregoiref/addlicense` |
-| [addlicense-winget](https://github.com/GregoireF/addlicense-winget) | WinGet — `winget install GregoireF.addlicense` |
-| [homebrew-tap](https://github.com/GregoireF/homebrew-tap) | Homebrew — `brew install GregoireF/tap/addlicense` |
+| [homebrew-tap](https://github.com/GregoireF/homebrew-tap) | Homebrew and Scoop — `brew install gregoiref/tap/gregoiref-addlicense`, `scoop install gregoiref/addlicense` |
 
 ---
 
@@ -126,4 +124,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](.github/SECURITY.md).
 
 ## License
 
-Apache-2.0 — see [LICENSE](LICENSE). Releases up to v1.0.1 were published under the MIT licence.
+Apache-2.0 — see [LICENSE](LICENSE). Releases up to v1.0.1 were published under the MIT license.
